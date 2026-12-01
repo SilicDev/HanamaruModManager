@@ -15,7 +15,6 @@
         public string Directory = string.Empty;
         public required IReadOnlyList<ModDependency> Dependencies;
 
-        public abstract bool CheckForUpdate();
         public abstract ReleaseInfo? GetLatestReleaseInfo();
     }
 }

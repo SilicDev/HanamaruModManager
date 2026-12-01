@@ -203,15 +203,15 @@ namespace HanamaruModManager.YohaneBID
             var ini = IniFile.Open(Path.Combine(ModLoaderPath, "modloader.ini"));
             var local_version = new Version(ini.GetString("", "version"));
             var release = Github.GetLatestRelease("SilicDev/YohaneBIDModLoader", Settings.Default.AllowPrereleases);
-            var remote_version = Github.GetVersionForRelease(release);
             var asset = release?.Assets.Find(a => a.Name == "YohaneBIDModLoader_release.dll") ?? null;
             releaseInfo = new()
             {
                 Name = release?.Name ?? string.Empty,
                 Description = release?.Description ?? string.Empty,
+                Version = release?.Version ?? new(),
                 DownloadURLs = asset is Github.GithubReleaseAsset a && a.Name != "" ? [a.URL] : [Github.BuildReleaseArtifactURL("SilicDev/YohaneBIDModLoader", release?.TagName ?? "", "YohaneBIDModLoader_release.dll")]
             };
-            return local_version < remote_version;
+            return local_version < (release?.Version ?? new());
         }
 
         public override void UpdateModLoader()
@@ -424,8 +424,8 @@ namespace HanamaruModManager.YohaneBID
 
         public override void CreateMod(string path, IniFile config)
         {
-            var tag = Github.GetLatestReleaseTag("SilicDev/YohaneBIDModLoader") ?? throw new Exception("Couldn't find mod loader release tag!");
-            var stream = Github.DownloadSourceArchive("SilicDev/YohaneBIDModLoader", tag);
+            var info = Github.GetLatestRelease("SilicDev/YohaneBIDModLoader") ?? throw new Exception("Couldn't find mod loader release tag!");
+            var stream = Github.DownloadSourceArchive("SilicDev/YohaneBIDModLoader", info.TagName);
             var temp_directory = Path.Combine(ModLoaderPath, "temp");
             Directory.CreateDirectory(temp_directory);
             using (ZipArchive archive = new(stream))
@@ -471,8 +471,8 @@ namespace HanamaruModManager.YohaneBID
 
         private void DownloadModLoader()
         {
-            var tag = Github.GetLatestReleaseTag("SilicDev/YohaneBIDModloader", Settings.Default.AllowPrereleases) ?? throw new Exception("Unable to find mod loader release tag!");
-            var artifact = Github.DownloadReleaseArtifact("SilicDev/YohaneBIDModLoader", tag, "YohaneBIDModLoader_release.zip");
+            var info = Github.GetLatestRelease("SilicDev/YohaneBIDModloader", Settings.Default.AllowPrereleases) ?? throw new Exception("Unable to find mod loader release tag!");
+            var artifact = Github.DownloadReleaseArtifact("SilicDev/YohaneBIDModLoader", info.TagName, "YohaneBIDModLoader_release.zip");
             using ZipArchive archive = new(artifact, ZipArchiveMode.Read);
             archive.ExtractToDirectorySafe(ModLoaderPath, 1L * 1024 * 1024 * 1024, 2048, 128L * 1024 * 1024);
             File.Copy(Path.Combine(ModLoaderPath, "YohaneBIDModLoader.dll"), Path.Combine(GamePath, "dinput8.dll"), true);
@@ -482,7 +482,7 @@ namespace HanamaruModManager.YohaneBID
             {
                 ini = IniFile.Open(modloader_config_path);
             }
-            ini.SetString("", "version", tag.Substring(1));
+            ini.SetString("", "version", info.TagName[1..]);
             ini.Save(modloader_config_path);
         }
 

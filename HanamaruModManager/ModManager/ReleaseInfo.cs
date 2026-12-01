@@ -11,6 +11,7 @@ namespace HanamaruModManager.ModManager
     {
         public string Name;
         public string Description;
+        public Version Version;
         public string[] DownloadURLs;
 
         public static ReleaseInfo? FromGithubRelease(Github.GithubRelease? release)
@@ -20,6 +21,7 @@ namespace HanamaruModManager.ModManager
                 {
                     Name = rel.Name,
                     Description = rel.Description,
+                    Version = rel.Version,
                     DownloadURLs = [..rel.Assets.Select(x => x.URL)]
                 };
             return null;

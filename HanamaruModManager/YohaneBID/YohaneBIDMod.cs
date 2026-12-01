@@ -10,16 +10,6 @@ namespace HanamaruModManager.YohaneBID
         public string GitHubRepo = string.Empty;
         public string GitHubAsset = string.Empty;
 
-        public override bool CheckForUpdate()
-        {
-            var remote_version = new Version();
-            if (GitHubRepo != string.Empty)
-            {
-                remote_version = Github.GetLatestReleaseVersion(GitHubRepo, Settings.Default.AllowPrereleases);
-            }
-            return Version < remote_version;
-        }
-
         public override ReleaseInfo? GetLatestReleaseInfo()
         {
             if (GitHubRepo != string.Empty)
@@ -32,6 +22,7 @@ namespace HanamaruModManager.YohaneBID
                     {
                         Name = release.Name,
                         Description = release.Description,
+                        Version = release.Version,
                         DownloadURLs = asset.Name != "" ? [asset.URL] : [release.ZipBallURL]
                     };
                 }

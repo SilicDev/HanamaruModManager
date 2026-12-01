@@ -184,10 +184,10 @@ namespace HanamaruModManager
             {
                 try
                 {
-                    if (mod.CheckForUpdate())
+                    var info = mod.GetLatestReleaseInfo();
+                    if (info is ReleaseInfo release)
                     {
-                        var info = mod.GetLatestReleaseInfo();
-                        if (info is ReleaseInfo release)
+                        if (mod.Version < release.Version)
                         {
                             DialogResult res = MessageBox.Show(release.Description, $"Mod update: {mod.Name} {release.Name}", MessageBoxButtons.YesNo);
                             if (res == DialogResult.Yes)
@@ -219,14 +219,17 @@ namespace HanamaruModManager
 
         public static void CheckUpdates()
         {
+#if DEBUG
+            // Don't update while debugging/working on newer versions
+            return;
+#endif
             try
             {
-                var remote_version = Github.GetLatestReleaseVersion("SilicDev/HanamaruModManager");
-                var version = FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location);
-                if (remote_version != null && new Version(version.ProductVersion ?? "0.0.0") < remote_version)
+                var info = Github.GetLatestRelease("SilicDev/HanamaruModManager");
+                if (info is Github.GithubRelease release)
                 {
-                    var info = Github.GetLatestRelease("SilicDev/HanamaruModManager");
-                    if (info is Github.GithubRelease release)
+                    var version = FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location);
+                    if (new Version(version.FileVersion ?? "0.0.0") < release.Version)
                     {
                         DialogResult res = MessageBox.Show(release.Description, $"Mod Manager update: {release.Name}", MessageBoxButtons.YesNo);
                         if (res == DialogResult.Yes)
