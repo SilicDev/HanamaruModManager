@@ -64,9 +64,16 @@ namespace HanamaruModManager.ModManager
             ModListChanged?.Invoke(this, EventArgs.Empty);
         }
 
-        public static string CalculateMD5(string file)
+        internal string CalculateMD5(string file)
         {
-            using var stream = File.OpenRead(file);
+            var full_path = Path.GetFullPath(file);
+            if (!full_path.StartsWith(GamePath + Path.DirectorySeparatorChar)
+                && !full_path.StartsWith(ModsPath + Path.DirectorySeparatorChar)
+                && !full_path.StartsWith(ModLoaderPath + Path.DirectorySeparatorChar))
+            {
+                throw new ArgumentException($"Access to file {full_path} is not allowed for game {Name}");
+            }
+            using var stream = File.OpenRead(full_path);
             using var md5 = MD5.Create();
             return Convert.ToHexStringLower(md5.ComputeHash(stream));
         }

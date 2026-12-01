@@ -62,13 +62,19 @@ namespace HanamaruModManager.YohaneBID
             }
             return string.Empty;
         }
+
         public override bool ValidateGamePath(string gameFolder)
         {
-            if (!Directory.Exists(gameFolder))
+            var folder = Path.GetFullPath(gameFolder);
+            if (gameFolder != folder)
             {
-                throw new DirectoryNotFoundException($"Game directory '{gameFolder}' does not exist.");
+                throw new ArgumentException("Path to game folder must be absolute.");
             }
-            var game_path = Path.Combine(gameFolder, "game.exe");
+            if (!Directory.Exists(folder))
+            {
+                throw new DirectoryNotFoundException($"Game directory '{folder}' does not exist.");
+            }
+            var game_path = Path.Combine(folder, "game.exe");
             if (!File.Exists(game_path))
             {
                 throw new FileNotFoundException($"Game file '{game_path}' does not exist.");
