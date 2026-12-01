@@ -33,7 +33,14 @@ namespace HanamaruModManager
         {
             InitializeComponent();
             var version = FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location);
-            this.Text = $"Hanamaru Mod Manager v{version.ProductVersion}";
+#if DEBUG
+            if (version.ProductVersion != null)
+                this.Text = $"Hanamaru Mod Manager v{version.ProductVersion[..(version.ProductVersion.LastIndexOf('+') + 8)]}";
+            else
+                this.Text = $"Hanamaru Mod Manager v{version.FileVersion}";
+#else
+            this.Text = $"Hanamaru Mod Manager v{version.FileVersion}";
+#endif
             this.Icon = Resources.ApplicationIcon;
 
             GameChanged += OnGameChanged;
