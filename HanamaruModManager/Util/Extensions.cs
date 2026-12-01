@@ -6,6 +6,7 @@ namespace HanamaruModManager.Util
     {
         public static void ExtractToDirectorySafe(this ZipArchive archive, string destination, long maxTotalSize, int maxEntryCount, long maxEntrySize)
         {
+            var absolute_destination = Path.GetFullPath(destination + Path.DirectorySeparatorChar);
             if (archive.Entries.Count > maxEntryCount)
             {
                 throw new InvalidOperationException("Archive contains an excessive number of entries.");
@@ -19,7 +20,10 @@ namespace HanamaruModManager.Util
                 {
                     throw new InvalidOperationException("Archive total decompressed size exceeds the allowed limit.");
                 }
-                entry.ExtractToFileSafe(Path.Combine(destination, entry.FullName), maxEntrySize);
+                string entry_destination = Path.GetFullPath(Path.Combine(destination, entry.FullName));
+                if (!entry_destination.StartsWith(absolute_destination))
+                    throw new InvalidOperationException("Archive contains malformed entry name.");
+                entry.ExtractToFileSafe(entry_destination, maxEntrySize);
             }
         }
 
