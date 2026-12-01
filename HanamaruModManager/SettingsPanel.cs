@@ -32,7 +32,7 @@ namespace HanamaruModManager
                 bool valid = false;
                 try
                 {
-                    valid = MainWindow.Game.ValidateGamePath(Path.Combine(game_path, "game.exe"));
+                    valid = MainWindow.Game.ValidateGamePath(game_path);
                 }
                 catch (Exception ex)
                 {
