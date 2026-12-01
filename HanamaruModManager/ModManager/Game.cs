@@ -46,7 +46,7 @@ namespace HanamaruModManager.ModManager
         public abstract void InstallModFromArchive(ZipArchive archive, string fileName);
         public abstract string GetInstallPathForMod(string directory);
         public abstract string GetInstallPathForMod(ZipArchive archive, string fileName);
-        public abstract void UpdateMod(Mod mod);
+        public abstract void UpdateMod(Mod mod, ReleaseInfo release);
         public abstract void CreateMod(string path, IniFile config);
 
         protected virtual void OnModListChanged()
@@ -67,7 +67,7 @@ namespace HanamaruModManager.ModManager
         internal string CalculateMD5(string file)
         {
             var full_path = Path.GetFullPath(file);
-            if (!full_path.StartsWith(GamePath + Path.DirectorySeparatorChar)
+            if (GamePath != "" && !full_path.StartsWith(GamePath + Path.DirectorySeparatorChar)
                 && !full_path.StartsWith(ModsPath + Path.DirectorySeparatorChar)
                 && !full_path.StartsWith(ModLoaderPath + Path.DirectorySeparatorChar))
             {

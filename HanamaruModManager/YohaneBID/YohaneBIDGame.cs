@@ -390,9 +390,10 @@ namespace HanamaruModManager.YohaneBID
             Directory.CreateDirectory(temp_path);
             archive.ExtractToDirectorySafe(temp_path, ZIP_ARCHIVE_MAX_TOTAL, ZIP_ARCHIVE_MAX_FILES, ZIP_ENTRY_MAX_SIZE);
             var mod_path = sub_dir != "" ? temp_path : Path.Combine(temp_path, sub_dir);
-            Directory.Move(mod_path, Path.Combine(ModsPath, mod_id));
+            FileSystem.CopyDirectory(mod_path, Path.Combine(ModsPath, mod_id), true);
             if (Directory.Exists(temp_path))
                 Directory.Delete(temp_path, true);
+            OnModListChanged();
         }
 
         public override string GetInstallPathForMod(string directory)
@@ -417,15 +418,11 @@ namespace HanamaruModManager.YohaneBID
             return Path.Combine(ModsPath, mod_id);
         }
 
-        public override void UpdateMod(Mod mod)
+        public override void UpdateMod(Mod mod, ReleaseInfo release)
         {
-            var info = mod.GetLatestReleaseInfo();
-            if (info is ReleaseInfo release)
-            {
-                using var client = new HttpClient();
-                var stream = client.GetStreamAsync(release.DownloadURLs[0]).Result;
-                InstallModFromArchive(new ZipArchive(stream, ZipArchiveMode.Read), release.DownloadURLs[0]);
-            }
+            using var client = new HttpClient();
+            var stream = client.GetStreamAsync(release.DownloadURLs[0]).Result;
+            InstallModFromArchive(new ZipArchive(stream, ZipArchiveMode.Read), release.DownloadURLs[0]);
         }
 
         public override void CreateMod(string path, IniFile config)

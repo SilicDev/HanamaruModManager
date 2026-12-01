@@ -39,7 +39,7 @@ namespace HanamaruModManager.Util
             }
             else
             {
-                entry.ExtractToFile(destination);
+                entry.ExtractToFile(destination, true);
             }
         }
 

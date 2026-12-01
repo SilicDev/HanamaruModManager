@@ -194,7 +194,7 @@ namespace HanamaruModManager
                             {
                                 try
                                 {
-                                    Game?.UpdateMod(mod);
+                                    Game?.UpdateMod(mod, release);
                                 }
                                 catch (HttpRequestException he)
                                 {

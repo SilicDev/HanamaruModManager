@@ -23,7 +23,7 @@ namespace HanamaruModManager.YohaneBID
                         Name = release.Name,
                         Description = release.Description,
                         Version = release.Version,
-                        DownloadURLs = asset.Name != "" ? [asset.URL] : [release.ZipBallURL]
+                        DownloadURLs = asset.Name != "" ? [Github.BuildReleaseArtifactURL(GitHubRepo, release.TagName, GitHubAsset)] : [release.ZipBallURL]
                     };
                 }
             }
