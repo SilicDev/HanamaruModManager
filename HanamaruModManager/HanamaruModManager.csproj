@@ -10,7 +10,7 @@
     <ApplicationIcon>Assets\Application.ico</ApplicationIcon>
     <AllowUnsafeBlocks>False</AllowUnsafeBlocks>
     <VersionPrefix>0.0.3</VersionPrefix>
-    <AssemblyVersion>$(VersionPrefix).0</AssemblyVersion>
+    <AssemblyVersion>0.0.1.0</AssemblyVersion>
     <FileVersion>$(VersionPrefix).0</FileVersion>
     <Copyright>© SilicDev 2026</Copyright>
     <ProduceReferenceAssembly>False</ProduceReferenceAssembly>
