@@ -89,5 +89,15 @@ namespace HanamaruModManager.Properties {
                 return ((System.Drawing.Icon)(obj));
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] updateScript {
+            get {
+                object obj = ResourceManager.GetObject("updateScript", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
     }
 }

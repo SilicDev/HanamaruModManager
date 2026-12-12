@@ -238,8 +238,17 @@ namespace HanamaruModManager
                             {
                                 using var stream = Github.DownloadReleaseArtifact("SilicDev/HanamaruModManager", release.TagName, "HanamaruModManager.zip");
                                 using var archive = new ZipArchive(stream, ZipArchiveMode.Read);
-                                archive.ExtractToDirectorySafe(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? ".", 8L * 1024 * 1024, 256, 2L * 1024 * 1024);
-                                Application.Restart();
+                                string temp = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? ".", "temp");
+                                Directory.CreateDirectory(temp);
+                                archive.ExtractToDirectorySafe(temp, 8L * 1024 * 1024, 256, 2L * 1024 * 1024);
+                                File.WriteAllBytes(Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? ".", "update.bat"), Resources.updateScript);
+                                Process.Start(new ProcessStartInfo()
+                                {
+                                    FileName = "update.bat",
+                                    WorkingDirectory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location),
+                                    UseShellExecute = true,
+                                });
+                                Application.Exit();
                             }
                             catch (HttpRequestException he)
                             {
