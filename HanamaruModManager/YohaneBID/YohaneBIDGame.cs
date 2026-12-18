@@ -31,6 +31,7 @@ namespace HanamaruModManager.YohaneBID
 
         private const string DEFAULT_GAME_PATH = "steamapps\\common\\YOHANE THE PARHELION -BLAZE in the DEEPBLUE-\\game.exe";
         private const string GAME_MD5 = "f3130d45e3c85e1d7647c7e774673a4a";
+        private const string STEAM_APPID = "2404370";
 
         private const long ZIP_ARCHIVE_MAX_TOTAL = 1L * 1024 * 1024 * 1024;
         private const int ZIP_ARCHIVE_MAX_FILES = 2048;
@@ -117,6 +118,9 @@ namespace HanamaruModManager.YohaneBID
                 patches.SetBool(pat.ID, "Enabled", pat.Enabled);
             }
             patches.Save(Path.Combine(ModLoaderPath, "patches.ini"));
+            var appid_path = Path.Combine(GamePath, "steam_appid.txt");
+            if (!File.Exists(appid_path))
+                File.WriteAllText(Path.Combine(GamePath, "steam_appid.txt"), STEAM_APPID);
         }
 
         public override void RunGame()
