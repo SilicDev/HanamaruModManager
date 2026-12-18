@@ -67,6 +67,7 @@ namespace HanamaruModManager
             if (res == DialogResult.Yes)
             {
                 MainWindow.Game?.UninstallModLoader();
+                Application.Exit();
             }
         }
 
