@@ -67,11 +67,9 @@ namespace HanamaruModManager.ModManager
         internal string CalculateMD5(string file)
         {
             var full_path = Path.GetFullPath(file);
-            if (GamePath != "" && !full_path.StartsWith(GamePath + Path.DirectorySeparatorChar)
-                && !full_path.StartsWith(ModsPath + Path.DirectorySeparatorChar)
-                && !full_path.StartsWith(ModLoaderPath + Path.DirectorySeparatorChar))
+            if (full_path != file)
             {
-                throw new ArgumentException($"Access to file {full_path} is not allowed for game {Name}");
+                throw new ArgumentException("Path to game folder must be absolute.");
             }
             using var stream = File.OpenRead(full_path);
             using var md5 = MD5.Create();
