@@ -11,7 +11,7 @@
     <AllowUnsafeBlocks>False</AllowUnsafeBlocks>
     <VersionPrefix>0.0.3</VersionPrefix>
     <AssemblyVersion>0.0.1.0</AssemblyVersion>
-    <FileVersion>$(VersionPrefix).1</FileVersion>
+    <FileVersion>$(VersionPrefix).2</FileVersion>
     <Copyright>© SilicDev 2026</Copyright>
     <ProduceReferenceAssembly>False</ProduceReferenceAssembly>
     <PackageReadmeFile>README.md</PackageReadmeFile>
